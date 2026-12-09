@@ -59,18 +59,19 @@ dd { margin: 0; font: 1rem/1.5 ui-monospace, monospace; }
 .card a { align-self: flex-start; margin-top: auto; padding-top: .35rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 figure { margin: 0; min-width: 0; }
-figure:first-child { grid-row: span 2; align-self: start; }
+
 figure a { display: block; background: #1b1b23; padding: .35rem; }
 figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-figure:not(:first-child) img { height: clamp(10rem, 20vw, 14rem); object-fit: contain; }
+figure img { aspect-ratio: 4 / 3; object-fit: contain; }
 figcaption { padding: .75rem 1rem 1rem; }
+.terminal { margin: 1.25rem 0 0; padding: 1rem; overflow-x: auto; background: #202131; color: #f4f4fa; font: .9rem/1.6 ui-monospace, monospace; }
 figcaption strong { display: block; font-size: 1.1rem; }
 footer { border-block-start: 1px solid var(--line); border-block-end: 0; }
 code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: anywhere; }
 @media (max-width: 48rem) {
   .hero .wrap, .cards, .gallery { grid-template-columns: 1fr; }
   .display { max-width: 32rem; }
-  figure:not(:first-child) img { height: auto; }
+
 }
 @media (max-width: 24rem) {
   .wrap { width: calc(100% - 2rem); }
@@ -83,7 +84,8 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/sunstorm-logo.jpg" width="32" height="32" alt="">Sunstorm Project</a>
     <nav aria-label="Main">
-      <a href="#gallery">Screenshots</a>
+      <a href="#gallery">Games</a>
+      <a href="#desktop">Desktop &amp; tools</a>
       <a href="#start">Getting started</a>
       <a href="#projects">Projects</a>
       <a href="https://github.com/Sunstorm-Project">GitHub</a>
@@ -115,22 +117,52 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   </section>
   <section class="section" id="gallery" aria-labelledby="gallery-title">
     <div class="wrap">
-      <h2 id="gallery-title">Running on Solaris 7</h2>
-      <p>Screenshots from Sunstorm development and testing on SPARC. Select an image to view it at full size.</p>
+      <h2 id="gallery-title">Games on Solaris 7</h2>
+      <p>Gameplay captured during Sunstorm testing on SPARC. Select any image to open the full-size capture.</p>
       <div class="gallery">
         <figure>
-          <a href="assets/heroines-quest.png"><img src="assets/heroines-quest.png" width="640" height="400" alt="Open the Heroine’s Quest screenshot at full size"></a>
-          <figcaption><strong>Heroine’s Quest</strong><p>The in-game options menu in ScummVM on Solaris 7 SPARC under QEMU.</p></figcaption>
+          <a href="assets/heroines-quest-gameplay.png"><img src="assets/heroines-quest-gameplay.png" width="960" height="600" loading="lazy" alt="Open the Heroine’s Quest screenshot at full size"></a>
+          <figcaption><strong>Heroine’s Quest</strong><p>Exploring a snowy town in ScummVM on physical SPARC.</p></figcaption>
         </figure>
         <figure>
-          <a href="assets/mushclient.png"><img src="assets/mushclient.png" width="1024" height="768" loading="lazy" alt="Open the MUSHclient screenshot at full size"></a>
-          <figcaption><strong>MUSHclient</strong><p>A test world open in the Solaris Motif client under CDE.</p></figcaption>
+          <a href="assets/commander-keen-4.png"><img src="assets/commander-keen-4.png" width="640" height="480" loading="lazy" alt="Open the Commander Keen 4 screenshot at full size"></a>
+          <figcaption><strong>Commander Keen 4</strong><p>Shadowlands gameplay in the native Keen port during physical SPARC framebuffer testing.</p></figcaption>
         </figure>
         <figure>
-          <a href="assets/eye-of-the-beholder.png"><img src="assets/eye-of-the-beholder.png" width="640" height="400" loading="lazy" alt="Open the Eye of the Beholder screenshot at full size"></a>
-          <figcaption><strong>Eye of the Beholder</strong><p>A four-character party in the enhanced engine during SPARC module testing.</p></figcaption>
+          <a href="assets/eye-of-the-beholder-party.png"><img src="assets/eye-of-the-beholder-party.png" width="640" height="480" loading="lazy" alt="Open the Eye of the Beholder screenshot at full size"></a>
+          <figcaption><strong>Eye of the Beholder</strong><p>A restored party in the installed ScummVM 2026.4 build on a SPARCstation 4.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/space-quest-ii-vga.png"><img src="assets/space-quest-ii-vga.png" width="640" height="480" loading="lazy" alt="Open the Space Quest II VGA screenshot at full size"></a>
+          <figcaption><strong>Space Quest II VGA</strong><p>Roger Wilco at the start of the VGA remake during ScummVM engine testing.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/willy-beamish.png"><img src="assets/willy-beamish.png" width="640" height="480" loading="lazy" alt="Open the The Adventures of Willy Beamish screenshot at full size"></a>
+          <figcaption><strong>The Adventures of Willy Beamish</strong><p>The school assembly in the opening scene, captured during ScummVM testing.</p></figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+  <section class="section" id="desktop" aria-labelledby="desktop-title">
+    <div class="wrap">
+      <h2 id="desktop-title">Desktop and development tools</h2>
+      <p>X11 applications under CDE and a GCC test from the Solaris 7 guest.</p>
+      <div class="gallery">
+        <figure>
+          <a href="assets/pizzafool-cde.png"><img src="assets/pizzafool-cde.png" width="1152" height="900" loading="lazy" alt="Open the Pizzafool screenshot at full size"></a>
+          <figcaption><strong>Pizzafool</strong><p>The Motif pizza-ordering game and pizza preview on the Solaris CDE desktop.</p></figcaption>
+        </figure>
+        <figure>
+          <a href="assets/mushclient-tcx.png"><img src="assets/mushclient-tcx.png" width="892" height="670" loading="lazy" alt="Open the MUSHclient screenshot at full size"></a>
+          <figcaption><strong>MUSHclient</strong><p>The Solaris 1.0 release documentation capture from a physical SPARCstation 4 with TCX graphics.</p></figcaption>
+        </figure>
+      </div>
+      <h3 style="margin-top: 1.5rem">GCC 15.3.0</h3>
+      <p>Excerpt from the Solaris 7 SPARC guest qualification log.</p>
+      <pre class="terminal" aria-label="GCC qualification output">gcc (GCC) 15.3.0
+PASS: gcc compile + run
+PASS: g++ compile + run + exception handling
+PASS floating charconv double/long-double roundtrip and NaN classification</pre>
     </div>
   </section>
   <section class="section" id="start" aria-labelledby="start-title">
