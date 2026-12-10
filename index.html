@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Projects, tools, and screenshots from Sunstorm on Solaris 7 SPARC.">
+<meta name="description" content="Sunstorm packages Unix utilities, development tools, and applications for Solaris 7 on SPARC.">
 <link rel="icon" href="assets/sunstorm-logo.jpg" type="image/jpeg">
 <title>Sunstorm Project — Solaris 7 on SPARC</title>
 <style>
@@ -34,17 +34,16 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 nav a, footer a { color: var(--muted); }
 .hero { background: var(--surface); }
 .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.75rem, 6vw, 5rem); }
-.kicker, dt { font: 700 .875rem/1.5 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-dark); }
-h1, h2, h3, p { margin: 0; }
+dt { font: 700 .875rem/1.5 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-dark); }
+h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2.85rem, 6vw, 5.1rem); line-height: 1; letter-spacing: -.065em; margin-block: .65rem 1.2rem; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.035em; }
-h3 { font-size: 1.2rem; line-height: 1.3; }
 p { color: var(--muted); }
 .intro { font-size: 1.16rem; max-width: 36ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.3rem; margin-top: 1.7rem; }
 .button { display: inline-block; padding: .65rem 1rem; background: var(--accent); color: white; text-decoration: none; font-weight: 750; border: 2px outset #a7577b; }
 .button:hover { background: var(--accent-dark); color: white; }
-.display, .card, figure { border: 1px solid var(--line); box-shadow: inset 1px 1px var(--light-edge), 2px 2px #73768a55; background: var(--surface); }
+.display, figure { border: 1px solid var(--line); box-shadow: inset 1px 1px var(--light-edge), 2px 2px #73768a55; background: var(--surface); }
 .display { background: var(--ground); }
 .display-title { background: var(--accent); color: white; padding: .35rem 1rem; font-weight: 700; }
 .identity { display: grid; place-items: center; padding: 1.3rem; border-block-end: 1px solid var(--line); background: #cccedb; }
@@ -54,22 +53,18 @@ dl { margin: 0; padding: .9rem 1.2rem; }
 dd { margin: 0; font: 1rem/1.5 ui-monospace, monospace; }
 .section { border-block-start: 1px solid var(--line); padding-block: clamp(2.3rem, 5vw, 4rem); }
 .section h2 + p { margin-block: .65rem 1.45rem; max-width: 64ch; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.card { display: flex; flex-direction: column; gap: .6rem; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line);  }
-.card a { align-self: flex-start; margin-top: auto; padding-top: .35rem; }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 figure { margin: 0; min-width: 0; }
 
 figure a { display: block; background: #1b1b23; padding: .35rem; }
 figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 figure img { aspect-ratio: 4 / 3; object-fit: contain; }
 figcaption { padding: .75rem 1rem 1rem; }
-.terminal { margin: 1.25rem 0 0; padding: 1rem; overflow-x: auto; background: #202131; color: #f4f4fa; font: .9rem/1.6 ui-monospace, monospace; }
 figcaption strong { display: block; font-size: 1.1rem; }
 footer { border-block-start: 1px solid var(--line); border-block-end: 0; }
 code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: anywhere; }
 @media (max-width: 48rem) {
-  .hero .wrap, .cards, .gallery { grid-template-columns: 1fr; }
+  .hero .wrap, .gallery { grid-template-columns: 1fr; }
   .display { max-width: 32rem; }
 
 }
@@ -77,7 +72,13 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   .wrap { width: calc(100% - 2rem); }
   .spec { grid-template-columns: 1fr; gap: .15rem; }
 }
-#distribution dd { margin: .25rem 0 .75rem; }
+.package-groups { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .8rem 1.25rem; padding: 0; max-width: 68ch; }
+.package-groups dd { font: inherit; color: var(--muted); }
+.profile-note { margin-top: 1.2rem; max-width: 64ch; }
+@media (max-width: 40rem) {
+  .package-groups { grid-template-columns: 1fr; gap: .3rem; }
+  .package-groups dd + dt { margin-top: .6rem; }
+}
 </style>
 </head>
 <body id="top">
@@ -86,10 +87,8 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
     <a class="brand" href="#top"><img src="assets/sunstorm-logo.jpg" width="32" height="32" alt="">Sunstorm Project</a>
     <nav aria-label="Main">
       <a href="#distribution">Distribution</a>
-      <a href="#gallery">Games</a>
-      <a href="#desktop">Desktop &amp; tools</a>
-      <a href="#start">Getting started</a>
-      <a href="#projects">Projects</a>
+      <a href="#start">Installation</a>
+      <a href="#gallery">Screenshots</a>
       <a href="https://github.com/Sunstorm-Project">GitHub</a>
     </nav>
   </div>
@@ -98,12 +97,11 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   <section class="hero" aria-labelledby="title">
     <div class="wrap">
       <div>
-        <p class="kicker">Sunstorm Project</p>
-        <h1 id="title">Tools for Solaris&nbsp;7 on SPARC</h1>
-        <p class="intro">Sunstorm is a package distribution for Sun workstations running Solaris 7. It brings updated Unix tools, development libraries, desktop applications, and games to SPARC.</p>
+        <h1 id="title">A software distribution for Solaris&nbsp;7</h1>
+        <p class="intro">Install Unix utilities, a C and C++ toolchain, and ported applications on Sun SPARC workstations.</p>
         <div class="actions">
-          <a class="button" href="#distribution">Explore the distribution</a>
-          <a href="#gallery">See apps running</a>
+          <a class="button" href="#start">Install Sunstorm</a>
+          <a href="#distribution">See what’s included</a>
         </div>
       </div>
       <div class="display">
@@ -119,98 +117,45 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   </section>
   <section class="section" id="distribution" aria-labelledby="distribution-title">
     <div class="wrap">
-      <h2 id="distribution-title">The Sunstorm distribution</h2>
-      <p>Sunstorm installs alongside Solaris 7 under <code>/opt/sst</code>. Software is distributed as Solaris SVR4 packages. The Sunstorm Package Manager (SPM) reads the signed catalog, resolves dependencies, and installs packages through Solaris's package tools.</p>
-      <dl>
-        <dt>Core runtime</dt>
-        <dd>Libsolcompat supplies interfaces needed by ported software. The core runtime also includes zlib, OpenSSL, CA certificates, and prngd.</dd>
-        <dt>Everyday utilities</dt>
-        <dd>Bash and GNU Coreutils, Findutils, Grep, and Tar provide familiar command-line tools alongside the Solaris utilities.</dd>
-        <dt>Development tools</dt>
-        <dd>GCC, binutils, GNU Make, and pkgconf support building C and C++ software for Solaris on SPARC.</dd>
+      <h2 id="distribution-title">What Sunstorm includes</h2>
+      <p>Sunstorm installs alongside Solaris under <code>/opt/sst</code>. Its SVR4 packages share a runtime that helps software built for newer Unix systems run on Solaris 7.</p>
+      <dl class="package-groups">
+        <dt>Runtime</dt>
+        <dd><a href="https://github.com/Sunstorm-Project/libsolcompat">libsolcompat</a> supplies compatibility interfaces. OpenSSL, CA certificates, and prngd support secure connections.</dd>
+        <dt>Command line</dt>
+        <dd>Bash, GNU Coreutils, and archive tools provide a familiar shell environment. OpenSSH and curl handle remote access and transfers.</dd>
+        <dt>Development</dt>
+        <dd>GCC, binutils, GNU Make, and pkgconf support building C and C++ software on SPARC.</dd>
         <dt>Applications</dt>
-        <dd>The catalog includes tools such as OpenSSH and curl, desktop clients such as MUSHclient, and games and engines such as ScummVM.</dd>
+        <dd>Desktop and game ports include MUSHclient, Pizzafool, and ScummVM.</dd>
       </dl>
-      <p>The SPM bootstrap gets package management running on a stock Solaris 7 SPARC installation. Cumulative install profiles are in development. <code>base</code> covers SPM and its runtime, <code>standard</code> adds everyday utilities, and <code>development</code> adds the compiler and build tools.</p>
+    </div>
+  </section>
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title">Install Sunstorm</h2>
+      <p>Start with the SPM bootstrap package on a working Solaris 7 SPARC system. SPM verifies the signed catalog, resolves dependencies, and installs the packages you select.</p>
+      <p><a class="button" href="https://github.com/Sunstorm-Project/spm#readme">Read the SPM installation guide</a></p>
+      <p class="profile-note">Install profiles are in development. <code>base</code> covers SPM and its runtime, <code>standard</code> adds everyday utilities, and <code>development</code> adds the build toolchain.</p>
     </div>
   </section>
   <section class="section" id="gallery" aria-labelledby="gallery-title">
     <div class="wrap">
-      <h2 id="gallery-title">Games on Solaris 7</h2>
-      <p>Gameplay captured during Sunstorm testing on SPARC. Select any image to open the full-size capture.</p>
+      <h2 id="gallery-title">Sunstorm on Solaris 7</h2>
+      <p>Applications captured during testing on SPARC.</p>
       <div class="gallery">
         <figure>
-          <a href="assets/heroines-quest-gameplay.png"><img src="assets/heroines-quest-gameplay.png" width="960" height="600" loading="lazy" alt="Open the Heroine’s Quest screenshot at full size"></a>
-          <figcaption><strong>Heroine’s Quest</strong><p>Exploring a snowy town in ScummVM on physical SPARC.</p></figcaption>
+          <a href="assets/mushclient-tcx.png"><img src="assets/mushclient-tcx.png" width="892" height="670" loading="lazy" alt="Open the MUSHclient screenshot at full size"></a>
+          <figcaption><strong>MUSHclient</strong><p>The Solaris 1.0 release documentation capture from a physical SPARCstation 4 with TCX graphics.</p></figcaption>
         </figure>
-        <figure>
-          <a href="assets/commander-keen-4.png"><img src="assets/commander-keen-4.png" width="640" height="480" loading="lazy" alt="Open the Commander Keen 4 screenshot at full size"></a>
-          <figcaption><strong>Commander Keen 4</strong><p>Shadowlands gameplay in the native Keen port during physical SPARC framebuffer testing.</p></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/eye-of-the-beholder-party.png"><img src="assets/eye-of-the-beholder-party.png" width="640" height="480" loading="lazy" alt="Open the Eye of the Beholder screenshot at full size"></a>
-          <figcaption><strong>Eye of the Beholder</strong><p>A restored party in the installed ScummVM 2026.4 build on a SPARCstation 4.</p></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/space-quest-ii-vga.png"><img src="assets/space-quest-ii-vga.png" width="640" height="480" loading="lazy" alt="Open the Space Quest II VGA screenshot at full size"></a>
-          <figcaption><strong>Space Quest II VGA</strong><p>Roger Wilco at the start of the VGA remake during ScummVM engine testing.</p></figcaption>
-        </figure>
-        <figure>
-          <a href="assets/willy-beamish.png"><img src="assets/willy-beamish.png" width="640" height="480" loading="lazy" alt="Open the The Adventures of Willy Beamish screenshot at full size"></a>
-          <figcaption><strong>The Adventures of Willy Beamish</strong><p>The school assembly in the opening scene, captured during ScummVM testing.</p></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="desktop" aria-labelledby="desktop-title">
-    <div class="wrap">
-      <h2 id="desktop-title">Desktop and development tools</h2>
-      <p>X11 applications under CDE and a GCC test from the Solaris 7 guest.</p>
-      <div class="gallery">
         <figure>
           <a href="assets/pizzafool-cde.png"><img src="assets/pizzafool-cde.png" width="1152" height="900" loading="lazy" alt="Open the Pizzafool screenshot at full size"></a>
           <figcaption><strong>Pizzafool</strong><p>The Motif pizza-ordering game and pizza preview on the Solaris CDE desktop.</p></figcaption>
         </figure>
         <figure>
-          <a href="assets/mushclient-tcx.png"><img src="assets/mushclient-tcx.png" width="892" height="670" loading="lazy" alt="Open the MUSHclient screenshot at full size"></a>
-          <figcaption><strong>MUSHclient</strong><p>The Solaris 1.0 release documentation capture from a physical SPARCstation 4 with TCX graphics.</p></figcaption>
+          <a href="assets/heroines-quest-gameplay.png"><img src="assets/heroines-quest-gameplay.png" width="960" height="600" loading="lazy" alt="Open the Heroine’s Quest screenshot at full size"></a>
+          <figcaption><strong>Heroine’s Quest</strong><p>Exploring a snowy town in ScummVM on physical SPARC.</p></figcaption>
         </figure>
-      </div>
-      <h3 style="margin-top: 1.5rem">GCC 15.3.0</h3>
-      <p>Excerpt from the Solaris 7 SPARC guest qualification log.</p>
-      <pre class="terminal" aria-label="GCC qualification output">gcc (GCC) 15.3.0
-PASS: gcc compile + run
-PASS: g++ compile + run + exception handling
-PASS floating charconv double/long-double roundtrip and NaN classification</pre>
-    </div>
-  </section>
-  <section class="section" id="start" aria-labelledby="start-title">
-    <div class="wrap">
-      <h2 id="start-title">Get started</h2>
-      <p>On a fresh Solaris 7 SPARC installation, start with the SPM bootstrap package. Once SPM is configured, it can install Sunstorm SVR4 packages and resolve their dependencies.</p>
-      <p><a href="https://github.com/Sunstorm-Project/spm#readme">Read the SPM installation instructions</a></p>
-    </div>
-  </section>
-  <section class="section" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <h2 id="projects-title">Projects</h2>
-      <p>Explore the Solaris client, package manager, and portability library.</p>
-      <div class="cards">
-        <article class="card">
-          <h3>MUSHclient</h3>
-          <p>A Solaris port of the MUD client with a Motif interface, aliases, triggers, and Lua scripting.</p>
-          <a href="https://github.com/Sunstorm-Project/mushclient">View the Solaris client</a>
-        </article>
-        <article class="card">
-          <h3>spm</h3>
-          <p>A package manager that resolves Sunstorm dependencies and installs SVR4 packages.</p>
-          <a href="https://github.com/Sunstorm-Project/spm">View the package manager</a>
-        </article>
-        <article class="card">
-          <h3>libsolcompat</h3>
-          <p>Compatibility headers and library routines for porting software to older Solaris systems.</p>
-          <a href="https://github.com/Sunstorm-Project/libsolcompat">View the compatibility library</a>
-        </article>
       </div>
     </div>
   </section>
