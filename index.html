@@ -75,6 +75,14 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
 .package-groups { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .8rem 1.25rem; padding: 0; max-width: 68ch; }
 .package-groups dd { font: inherit; color: var(--muted); }
 .profile-note { margin-top: 1.2rem; max-width: 64ch; }
+.package-catalog { margin-top: 1.5rem; max-width: 68ch; }
+.package-catalog summary { color: var(--accent-dark); cursor: pointer; font-weight: 700; }
+.catalog-filter, .catalog-status { margin-top: .85rem; }
+.catalog-filter label { display: block; }
+.catalog-filter input { width: min(100%, 24rem); padding: .45rem .6rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.catalog-table { width: 100%; margin-top: .55rem; border-collapse: collapse; text-align: left; }
+.catalog-table th, .catalog-table td { padding: .35rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.catalog-table th { background: var(--surface); }
 @media (max-width: 40rem) {
   .package-groups { grid-template-columns: 1fr; gap: .3rem; }
   .package-groups dd + dt { margin-top: .6rem; }
@@ -129,6 +137,19 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
         <dt>Applications</dt>
         <dd>Desktop and game ports include MUSHclient, Pizzafool, and ScummVM.</dd>
       </dl>
+      <details class="package-catalog" id="packages">
+        <summary>Browse Sunstorm packages</summary>
+        <p class="catalog-filter" hidden>
+          <label for="package-filter">Filter by name or SVR4 code</label>
+          <input id="package-filter" type="search">
+        </p>
+        <p class="catalog-status" role="status" aria-live="polite"></p>
+        <table class="catalog-table" aria-label="Sunstorm packages" hidden>
+          <thead><tr><th scope="col">Package</th><th scope="col">SVR4 code</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p><a id="catalog-source" href="https://raw.githubusercontent.com/Sunstorm-Project/spm/catalog/catalog.json">View the source catalog</a></p>
+      </details>
     </div>
   </section>
   <section class="section" id="start" aria-labelledby="start-title">
@@ -166,5 +187,6 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
     <a href="https://github.com/Sunstorm-Project/sunstorm-project.github.io">Website source</a>
   </div>
 </footer>
+<script src="packages.js" defer></script>
 </body>
 </html>
