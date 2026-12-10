@@ -77,6 +77,9 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   .wrap { width: calc(100% - 2rem); }
   .spec { grid-template-columns: 1fr; gap: .15rem; }
 }
+details { margin: 0 0 1.25rem; }
+summary { cursor: pointer; }
+#start dd { margin: .25rem 0 .75rem; }
 </style>
 </head>
 <body id="top">
@@ -119,6 +122,25 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
     <div class="wrap">
       <h2 id="gallery-title">Games on Solaris 7</h2>
       <p>Gameplay captured during Sunstorm testing on SPARC. Select any image to open the full-size capture.</p>
+      <details>
+        <summary>Browse the 14 packages in the Games catalog</summary>
+        <ul>
+          <li>Abuse</li>
+          <li>Chocolate Keen</li>
+          <li>Commander Genius</li>
+          <li>GNU Chess</li>
+          <li>Mudlet</li>
+          <li>MUSHclient</li>
+          <li>NetHack</li>
+          <li>Omnispeak</li>
+          <li>Pizzafool</li>
+          <li>Potato</li>
+          <li>Rocks’n’Diamonds</li>
+          <li>ScummVM</li>
+          <li>TinyFugue</li>
+          <li>XBoard</li>
+        </ul>
+      </details>
       <div class="gallery">
         <figure>
           <a href="assets/heroines-quest-gameplay.png"><img src="assets/heroines-quest-gameplay.png" width="960" height="600" loading="lazy" alt="Open the Heroine’s Quest screenshot at full size"></a>
@@ -168,8 +190,18 @@ PASS floating charconv double/long-double roundtrip and NaN classification</pre>
   <section class="section" id="start" aria-labelledby="start-title">
     <div class="wrap">
       <h2 id="start-title">Get started</h2>
-      <p>Use <code>spm</code> to resolve dependencies when installing from a configured SVR4 package repository. Check each project’s documentation for its build and installation instructions.</p>
-      <a href="https://github.com/Sunstorm-Project/spm#readme">Read the spm documentation</a>
+      <p>On a fresh Solaris 7 SPARC installation, start with the SPM bootstrap package. Once SPM is configured, it can install Sunstorm SVR4 packages and resolve their dependencies.</p>
+      <p><a href="https://github.com/Sunstorm-Project/spm#readme">Read the SPM installation instructions</a></p>
+      <h3>Install profiles in development</h3>
+      <p>These cumulative profiles are planned for a future SPM release.</p>
+      <dl>
+        <dt><code>base</code></dt>
+        <dd>SPM, libsolcompat, zlib, CA certificates, prngd, and OpenSSL.</dd>
+        <dt><code>standard</code></dt>
+        <dd>Base plus Bash and common file, text, and archive utilities, including GNU Coreutils.</dd>
+        <dt><code>development</code></dt>
+        <dd>Standard plus GCC, binutils, make, pkgconf, and patch.</dd>
+      </dl>
     </div>
   </section>
   <section class="section" id="projects" aria-labelledby="projects-title">
