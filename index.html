@@ -77,9 +77,7 @@ code { color: var(--accent); font: 1em ui-monospace, monospace; overflow-wrap: a
   .wrap { width: calc(100% - 2rem); }
   .spec { grid-template-columns: 1fr; gap: .15rem; }
 }
-details { margin: 0 0 1.25rem; }
-summary { cursor: pointer; }
-#start dd { margin: .25rem 0 .75rem; }
+#distribution dd { margin: .25rem 0 .75rem; }
 </style>
 </head>
 <body id="top">
@@ -87,6 +85,7 @@ summary { cursor: pointer; }
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="assets/sunstorm-logo.jpg" width="32" height="32" alt="">Sunstorm Project</a>
     <nav aria-label="Main">
+      <a href="#distribution">Distribution</a>
       <a href="#gallery">Games</a>
       <a href="#desktop">Desktop &amp; tools</a>
       <a href="#start">Getting started</a>
@@ -101,10 +100,10 @@ summary { cursor: pointer; }
       <div>
         <p class="kicker">Sunstorm Project</p>
         <h1 id="title">Tools for Solaris&nbsp;7 on SPARC</h1>
-        <p class="intro">Sunstorm brings games, desktop applications, and development tools to Sun workstations running Solaris 7.</p>
+        <p class="intro">Sunstorm is a package distribution for Sun workstations running Solaris 7. It brings updated Unix tools, development libraries, desktop applications, and games to SPARC.</p>
         <div class="actions">
-          <a class="button" href="#gallery">See apps running</a>
-          <a href="#projects">Explore the projects</a>
+          <a class="button" href="#distribution">Explore the distribution</a>
+          <a href="#gallery">See apps running</a>
         </div>
       </div>
       <div class="display">
@@ -118,29 +117,27 @@ summary { cursor: pointer; }
       </div>
     </div>
   </section>
+  <section class="section" id="distribution" aria-labelledby="distribution-title">
+    <div class="wrap">
+      <h2 id="distribution-title">The Sunstorm distribution</h2>
+      <p>Sunstorm installs alongside Solaris 7 under <code>/opt/sst</code>. Software is distributed as Solaris SVR4 packages. The Sunstorm Package Manager (SPM) reads the signed catalog, resolves dependencies, and installs packages through Solaris's package tools.</p>
+      <dl>
+        <dt>Core runtime</dt>
+        <dd>Libsolcompat supplies interfaces needed by ported software. The core runtime also includes zlib, OpenSSL, CA certificates, and prngd.</dd>
+        <dt>Everyday utilities</dt>
+        <dd>Bash and GNU Coreutils, Findutils, Grep, and Tar provide familiar command-line tools alongside the Solaris utilities.</dd>
+        <dt>Development tools</dt>
+        <dd>GCC, binutils, GNU Make, and pkgconf support building C and C++ software for Solaris on SPARC.</dd>
+        <dt>Applications</dt>
+        <dd>The catalog includes tools such as OpenSSH and curl, desktop clients such as MUSHclient, and games and engines such as ScummVM.</dd>
+      </dl>
+      <p>The SPM bootstrap gets package management running on a stock Solaris 7 SPARC installation. Cumulative install profiles are in development. <code>base</code> covers SPM and its runtime, <code>standard</code> adds everyday utilities, and <code>development</code> adds the compiler and build tools.</p>
+    </div>
+  </section>
   <section class="section" id="gallery" aria-labelledby="gallery-title">
     <div class="wrap">
       <h2 id="gallery-title">Games on Solaris 7</h2>
       <p>Gameplay captured during Sunstorm testing on SPARC. Select any image to open the full-size capture.</p>
-      <details>
-        <summary>Browse the 14 packages in the Games catalog</summary>
-        <ul>
-          <li>Abuse</li>
-          <li>Chocolate Keen</li>
-          <li>Commander Genius</li>
-          <li>GNU Chess</li>
-          <li>Mudlet</li>
-          <li>MUSHclient</li>
-          <li>NetHack</li>
-          <li>Omnispeak</li>
-          <li>Pizzafool</li>
-          <li>Potato</li>
-          <li>Rocks’n’Diamonds</li>
-          <li>ScummVM</li>
-          <li>TinyFugue</li>
-          <li>XBoard</li>
-        </ul>
-      </details>
       <div class="gallery">
         <figure>
           <a href="assets/heroines-quest-gameplay.png"><img src="assets/heroines-quest-gameplay.png" width="960" height="600" loading="lazy" alt="Open the Heroine’s Quest screenshot at full size"></a>
@@ -192,16 +189,6 @@ PASS floating charconv double/long-double roundtrip and NaN classification</pre>
       <h2 id="start-title">Get started</h2>
       <p>On a fresh Solaris 7 SPARC installation, start with the SPM bootstrap package. Once SPM is configured, it can install Sunstorm SVR4 packages and resolve their dependencies.</p>
       <p><a href="https://github.com/Sunstorm-Project/spm#readme">Read the SPM installation instructions</a></p>
-      <h3>Install profiles in development</h3>
-      <p>These cumulative profiles are planned for a future SPM release.</p>
-      <dl>
-        <dt><code>base</code></dt>
-        <dd>SPM, libsolcompat, zlib, CA certificates, prngd, and OpenSSL.</dd>
-        <dt><code>standard</code></dt>
-        <dd>Base plus Bash and common file, text, and archive utilities, including GNU Coreutils.</dd>
-        <dt><code>development</code></dt>
-        <dd>Standard plus GCC, binutils, make, pkgconf, and patch.</dd>
-      </dl>
     </div>
   </section>
   <section class="section" id="projects" aria-labelledby="projects-title">
